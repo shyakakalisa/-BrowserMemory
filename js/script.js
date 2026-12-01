@@ -7,26 +7,33 @@ const clearButton = document.getElementById("clearButton");
 const message = document.getElementById("message");
 
 function saveCreature() {
-    const creature = creatureInput.value.trim();
+    const creatureName = creatureInput.value.trim();
 
-    if (creature === "") {
+    if (creatureName === "") {
         message.textContent = "Please enter a mythical creature.";
         return;
     }
 
-    localStorage.setItem("favoriteCreature", creature);
+    const creature = {
+        name: creatureName,
+        powerLevel: 100
+    };
+
+    localStorage.setItem("favoriteCreature", JSON.stringify(creature));
     message.textContent = "Your creature has been saved.";
 }
 
 function loadCreature() {
-    const creature = localStorage.getItem("favoriteCreature");
+    const savedCreature = localStorage.getItem("favoriteCreature");
 
-    if (creature === null) {
+    if (savedCreature === null) {
         message.textContent = "No saved creature was found.";
         return;
     }
 
-    creatureInput.value = creature;
+    const creature = JSON.parse(savedCreature);
+
+    creatureInput.value = creature.name;
     message.textContent = "Your creature has been loaded.";
 }
 
