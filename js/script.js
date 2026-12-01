@@ -46,3 +46,5 @@ function clearCreature() {
 saveButton.addEventListener("click", saveCreature);
 loadButton.addEventListener("click", loadCreature);
 clearButton.addEventListener("click", clearCreature);
+
+loadCreature();
