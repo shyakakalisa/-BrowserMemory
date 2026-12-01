@@ -2,6 +2,7 @@
 
 const creatureInput = document.getElementById("creatureInput");
 const saveButton = document.getElementById("saveButton");
+const loadButton = document.getElementById("loadButton");
 const message = document.getElementById("message");
 
 function saveCreature() {
@@ -16,5 +17,17 @@ function saveCreature() {
     message.textContent = "Your creature has been saved.";
 }
 
-saveButton.addEventListener("click", saveCreature);
+function loadCreature() {
+    const creature = localStorage.getItem("favoriteCreature");
 
+    if (creature === null) {
+        message.textContent = "No saved creature was found.";
+        return;
+    }
+
+    creatureInput.value = creature;
+    message.textContent = "Your creature has been loaded.";
+}
+
+saveButton.addEventListener("click", saveCreature);
+loadButton.addEventListener("click", loadCreature);
