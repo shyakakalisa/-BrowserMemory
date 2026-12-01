@@ -3,6 +3,7 @@
 const creatureInput = document.getElementById("creatureInput");
 const saveButton = document.getElementById("saveButton");
 const loadButton = document.getElementById("loadButton");
+const clearButton = document.getElementById("clearButton");
 const message = document.getElementById("message");
 
 function saveCreature() {
@@ -29,5 +30,12 @@ function loadCreature() {
     message.textContent = "Your creature has been loaded.";
 }
 
+function clearCreature() {
+    localStorage.removeItem("favoriteCreature");
+    creatureInput.value = "";
+    message.textContent = "Your saved creature has been cleared.";
+}
+
 saveButton.addEventListener("click", saveCreature);
 loadButton.addEventListener("click", loadCreature);
+clearButton.addEventListener("click", clearCreature);
